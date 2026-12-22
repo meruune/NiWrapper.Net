@@ -1,14 +1,15 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<TargetFrameworks>netstandard2.0</TargetFrameworks>
 		<Platforms>x64</Platforms>
 		<IncludeSymbols>true</IncludeSymbols>
 		<IncludeSource>true</IncludeSource>
+		<NiWrapperRepoRoot>$(MSBuildThisFileDirectory)..\</NiWrapperRepoRoot>
 	</PropertyGroup>
 
 	<PropertyGroup>
 		<PackageId>NiWrapper_NiTE.Net</PackageId>
-		<Version>2.2.0.14</Version>
+		<Version>2.2.0.15</Version>
 		<Authors>KimihikoAkayasaki</Authors>
 	</PropertyGroup>
 
@@ -17,9 +18,10 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<Content Include="$(SolutionDir)vendor\NiTE\Redist\**\*">
+		<Content Include="$(NiWrapperRepoRoot)vendor\NiTE\Redist\**\*">
 			<Link>%(RecursiveDir)%(Filename)%(Extension)</Link>
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 			<Pack>true</Pack>
 			<Visible>false</Visible>
 			<PackagePath>runtimes\any\native\%(RecursiveDir)%(Filename)%(Extension)</PackagePath>
@@ -28,12 +30,13 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<Content Include="$(SolutionDir)NiWrapper_NiTE\build\*NiWrapper_NiTE.*">
-			<Link>%(RecursiveDir)%(Filename)%(Extension)</Link>
+		<Content Include="$(NiWrapperRepoRoot)NiWrapper_NiTE\build\*NiWrapper_NiTE.dll;$(NiWrapperRepoRoot)NiWrapper_NiTE\build\*NiWrapper_NiTE.so;$(NiWrapperRepoRoot)NiWrapper_NiTE\build\*NiWrapper_NiTE.dylib;$(NiWrapperRepoRoot)NiWrapper_NiTE\build\Release\*NiWrapper_NiTE.dll">
+			<Link>%(Filename)%(Extension)</Link>
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 			<Pack>true</Pack>
 			<Visible>false</Visible>
-			<PackagePath>runtimes\any\native\%(RecursiveDir)%(Filename)%(Extension)</PackagePath>
+			<PackagePath>runtimes\any\native\%(Filename)%(Extension)</PackagePath>
 			<PackageCopyToOutput>true</PackageCopyToOutput>
 		</Content>
 	</ItemGroup>

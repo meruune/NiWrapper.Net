@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<TargetFrameworks>netstandard2.0</TargetFrameworks>
 		<Platforms>x64</Platforms>
@@ -6,18 +6,20 @@
 		<IncludeSource>true</IncludeSource>
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 		<LangVersion>8</LangVersion>
+		<NiWrapperRepoRoot>$(MSBuildThisFileDirectory)..\</NiWrapperRepoRoot>
 	</PropertyGroup>
 
 	<PropertyGroup>
 		<PackageId>NiWrapper.Net</PackageId>
-		<Version>2.2.0.14</Version>
+		<Version>2.2.0.15</Version>
 		<Authors>KimihikoAkayasaki</Authors>
 	</PropertyGroup>
 
 	<ItemGroup>
-		<Content Include="$(SolutionDir)vendor\OpenNI\Redist\**\*">
+		<Content Include="$(NiWrapperRepoRoot)vendor\OpenNI\Redist\**\*">
 			<Link>%(RecursiveDir)%(Filename)%(Extension)</Link>
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 			<Pack>true</Pack>
 			<Visible>false</Visible>
 			<PackagePath>runtimes\any\native\%(RecursiveDir)%(Filename)%(Extension)</PackagePath>
@@ -25,12 +27,13 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<Content Include="$(SolutionDir)NiWrapper\build\*NiWrapper.*">
-			<Link>%(RecursiveDir)%(Filename)%(Extension)</Link>
+		<Content Include="$(NiWrapperRepoRoot)NiWrapper\build\*NiWrapper.dll;$(NiWrapperRepoRoot)NiWrapper\build\*NiWrapper.so;$(NiWrapperRepoRoot)NiWrapper\build\*NiWrapper.dylib;$(NiWrapperRepoRoot)NiWrapper\build\Release\*NiWrapper.dll">
+			<Link>%(Filename)%(Extension)</Link>
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
 			<Pack>true</Pack>
 			<Visible>false</Visible>
-			<PackagePath>runtimes\any\native\%(RecursiveDir)%(Filename)%(Extension)</PackagePath>
+			<PackagePath>runtimes\any\native\%(Filename)%(Extension)</PackagePath>
 		</Content>
 	</ItemGroup>
 </Project>
